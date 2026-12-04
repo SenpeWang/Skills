@@ -1,0 +1,4 @@
+interface:
+  display_name: "写飞书文档"
+  short_description: "把讨论、笔记、资料链接或代码整理成方便阅读和查阅的飞书文档"
+  default_prompt: "使用 $write-feisu-doc，把给出的材料整理成飞书文档，保留关键事实、原有叫法和来源。"
