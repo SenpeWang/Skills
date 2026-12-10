@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub 提交与拉取请求"
+  short_description: "用中文撰写提交信息和拉取请求，按仓库约定完成审核、提交和推送"
+  default_prompt: "使用 $commit-github，按仓库约定用简体中文撰写提交信息和拉取请求，并按本次授权执行。"
