@@ -70,7 +70,7 @@ $G > 0$ 是**协同态**，$G \le 0$ 是**不协同态**。双态不是人为划
 
 ## 三、创新思想
 
-以下是从第二章推出、针对 Co-Seg++ 缺口的创新思想。它们是方向，不是方案；具体如何实现完全开放。每条思想的论证、可证伪预测，以及哪些思想已被他人提出，见 [references/innovation.md](references/innovation.md)。
+以下是从第二章推出、针对 Co-Seg++ 缺口的创新思想。它们是方向，不是方案；具体如何实现完全开放。每条思想的论证、可证伪预测，以及哪些思想已被他人提出，见 [references/innovation.md](references/innovation.md)；用思维树探索创新机制与模块、跳出局部最优的方法论与分叉维度，见 [references/thought_tree.md](references/thought_tree.md)。
 
 1. **以收益为目标，而不是以相似为目标**：协同的学习目标与检验对象都应是对接收方的实际收益，而不是两任务的一致程度或对方的自信程度。
 2. **判断的单位应与评价的单位一致**：组织任务的好坏可以近似逐位置衡量；细胞核任务的好坏以“实例”为单位衡量，且经过实例重建后像素的影响是非局部的。可信判断的粒度应当贴合各任务自己的评价单位。
@@ -112,5 +112,6 @@ $G > 0$ 是**协同态**，$G \le 0$ 是**不协同态**。双态不是人为划
 - **持续做实验**：环境、GPU 规则、命令、一轮实验的流程、实验台账，见 [references/experiments.md](references/experiments.md)。仓库根目录的 `AGENTS.md` 与 `实验要求.md` 是项目级约束，与本 skill 冲突时以它们为准。
 
 - **性能门槛**：每个数据集上，最终模型先要在大部分指标上超过该数据集的本地复现基线，少数指标基本持平（差异在噪声范围内）属于正常；在此前提下，再与原论文指标对比。未过门槛的数据集不与原论文比较。数值与细则见 [references/benchmarks.md](references/benchmarks.md)。
+- **思维树构思**：在构思创新机制、设计新模块或怀疑陷入局部最优时，按 [references/thought_tree.md](references/thought_tree.md) 在机理空间做正交发散、横向对抗与跨分支重组。
 - 验证的核心问题始终是：**可信性是否真的追踪了逐图、逐位置的收益**。验证思想与判读逻辑见 [references/evaluation.md](references/evaluation.md)。
 - 基线对照、对标原论文、核对数据设置，见 [references/benchmarks.md](references/benchmarks.md)。
