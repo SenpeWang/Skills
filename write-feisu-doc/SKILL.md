@@ -11,7 +11,7 @@ description: 把讨论、笔记、文档、链接或代码资料整理成飞书�
 
 使用 `lark-cli docs +create` / `+update`（`--doc-format xml`）写入飞书文档时，优先按场景调用飞书原生图表与控件（完整语法见 `~/.agents/skills/lark/modules/lark-doc/references/lark-doc-xml.md` 与 `lark-doc-xml-extended-blocks.md`）：
 
-- **画图与可视化**：`<whiteboard type="mermaid|plantuml|svg|blank">`（原生可编辑画板，支持思维导图、流程图、时序图、架构图与 SVG 矢量图）、`<html5-block path="@./widget.html"/>`（内嵌交互式图表/仪表盘/可视化组件，上限 500KB）、`<sheet>`（内嵌或复用电子表格）。
+- **画图与可视化**：`<whiteboard type="mermaid|plantuml|svg|blank">`（原生可编辑画板，支持思维导图、流程图、时序图、架构图与 SVG 矢量图；**SVG 画板所有 `<text>` 字号不得小于 `20px`**）、`<html5-block path="@./widget.html"/>`（内嵌交互式图表/仪表盘/可视化组件，上限 500KB）、`<sheet>`（内嵌或复用电子表格）。
 - **结构与排版控件**：`<callout>`（高亮卡片，仅容纳 `p`/`ul`/`ol`/`checkbox`）、`<grid><column>`（多栏分栏布局）、`<table>`（列宽/合并/底色原生表格，单元格正文包 `<p>`）、`<latex>`（原生行内公式）、`<pre lang="..."><code>`（语法高亮代码块）。
 - **交互与业务控件**：`<checkbox>`（勾选待办）、`<button>`（操作按钮）、`<bookmark>`（网页书签卡）、`<time>`（时间提醒）、`<cite type="doc|user|citation">`（@文档/@人/参考文献）、`<source>`（附件卡片）、`<task>`（挂载任务）、`<chat_card>`（群聊卡片）、`<sub-page-list/>`（Wiki 子页目录）、`<okr>`（OKR 块）。
 
@@ -72,7 +72,7 @@ description: 把讨论、笔记、文档、链接或代码资料整理成飞书�
 
 说明功能时按完整功能划分章节，参数和步骤放在所属章。完整功能章的标题后紧接思维导图。整篇只讲一个完整功能时，导图紧接文档标题。需细讲的关系或过程用其他图展开。[思维导图操作](references/feishu.md#思维导图)
 
-图表统一编号并配规范图题，图内仅使用正式术语与结构化标签；沿用材料中的名称和数据，并标明示意图或示例数据。数据图注明统计范围、单位和来源。留档标明日期并保留当期数据，持续跟踪可引用源表或仪表盘，正文写清本期结论。文字过小或连线过密时按问题拆图。[飞书组件和实际用例](references/components.md)
+图表统一编号并配规范图题，图内仅使用正式术语与结构化标签；沿用材料中的名称和数据，并标明示意图或示例数据。**使用飞书原生 SVG 画板时，图内所有文字字号必须 `>= 20px`**（正文、连线标注与胶囊标签 `>= 20px`，卡片标题 `24px～28px`，主标题 `34px～40px`），并按 CJK ≈ 1em 预留充足容器宽度与留白，避免文档缩略展示时字小看不清或裁切重叠。数据图注明统计范围、单位和来源。留档标明日期并保留当期数据，持续跟踪可引用源表或仪表盘，正文写清本期结论。文字过小或连线过密时按问题拆图。[飞书组件和实际用例](references/components.md)
 
 ## 核对和交付
 

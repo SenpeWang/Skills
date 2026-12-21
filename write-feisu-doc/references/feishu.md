@@ -49,7 +49,7 @@ python3 "$feishu_skill/scripts/check_outline.py" titles.md outline.json \
 
 ## SVG 画板
 
-准备带 `viewBox` 的自包含 SVG。标签用独立的 `<text>`，图形和连线使用相应元素，为中文标签留出宽度。把 SVG 存在当前工作目录，用 XML 插入画板，随后写图注。
+准备带 `viewBox` 的自包含 SVG。标签用独立的 `<text>`，图形和连线使用相应元素，为中文标签留出宽度。**图内所有 `<text>` 字号不得小于 `20px`**（正文/标注/注记 `>= 20px`，卡片标题 `24px～28px`，主标题 `34px～40px`）；箭头用 `<polygon>` 手绘，避免使用 `<marker>`。把 SVG 存在当前工作目录或内联写入 `<whiteboard type="svg">`，随后写图注。
 
 ```xml
 <whiteboard type="svg" path="@./scores.svg"></whiteboard>
