@@ -5,6 +5,16 @@ description: 把讨论、笔记、文档、链接或代码资料整理成飞书�
 
 # 写飞书文档
 
+## 飞书原生 Skill 协作与原生控件
+
+涉及飞书平台操作（认证鉴权、云盘目录管理、云文档读写、画板导出、知识库与表格等）时，直接使用飞书原生路由 skill `lark`（`~/.agents/skills/lark/SKILL.md`），按需读取其下对应子模块（`modules/lark-shared/`、`modules/lark-doc/`、`modules/lark-drive/`、`modules/lark-whiteboard/`、`modules/lark-wiki/`）并调用 `lark-cli` 执行；本 skill 专注文档内容组织、章节命名、图表选型与交付核对规范。
+
+使用 `lark-cli docs +create` / `+update`（`--doc-format xml`）写入飞书文档时，优先按场景调用飞书原生图表与控件（完整语法见 `~/.agents/skills/lark/modules/lark-doc/references/lark-doc-xml.md` 与 `lark-doc-xml-extended-blocks.md`）：
+
+- **画图与可视化**：`<whiteboard type="mermaid|plantuml|svg|blank">`（原生可编辑画板，支持思维导图、流程图、时序图、架构图与 SVG 矢量图）、`<html5-block path="@./widget.html"/>`（内嵌交互式图表/仪表盘/可视化组件，上限 500KB）、`<sheet>`（内嵌或复用电子表格）。
+- **结构与排版控件**：`<callout>`（高亮卡片，仅容纳 `p`/`ul`/`ol`/`checkbox`）、`<grid><column>`（多栏分栏布局）、`<table>`（列宽/合并/底色原生表格，单元格正文包 `<p>`）、`<latex>`（原生行内公式）、`<pre lang="..."><code>`（语法高亮代码块）。
+- **交互与业务控件**：`<checkbox>`（勾选待办）、`<button>`（操作按钮）、`<bookmark>`（网页书签卡）、`<time>`（时间提醒）、`<cite type="doc|user|citation">`（@文档/@人/参考文献）、`<source>`（附件卡片）、`<task>`（挂载任务）、`<chat_card>`（群聊卡片）、`<sub-page-list/>`（Wiki 子页目录）、`<okr>`（OKR 块）。
+
 ## 阅读材料
 
 明确读者、用途和需要回答的问题。按指定模板与修改范围处理，要求原样记录时保留措辞和顺序。资料足够时直接成稿。
